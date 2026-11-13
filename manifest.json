@@ -1,0 +1,11 @@
+{
+  "author": "mnaoumov",
+  "authorUrl": "https://github.com/mnaoumov/",
+  "description": "Opens the note that links to the current file, or lets you pick one when several do.",
+  "fundingUrl": "https://www.buymeacoffee.com/mnaoumov",
+  "id": "open-backlink-note",
+  "isDesktopOnly": false,
+  "minAppVersion": "1.15.1",
+  "name": "Open Backlink Note",
+  "version": "0.0.0"
+}
