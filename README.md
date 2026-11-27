@@ -14,7 +14,7 @@ An attachment usually belongs to one note: the note that embeds the image, the P
 
 A copy of the vault ships with every release. You can access it via any of the following:
 
-1. Running the **`Open Backlink Note`: Open demo vault** command.
+1. Running the **`Open Backlink Note`: Open demo vault** command, on desktop. The command is not available on mobile, so use the next option there.
 2. Downloading `open-backlink-note-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-open-backlink-note/releases). It unzips into a single `open-backlink-note-demo-vault-<version>` folder.
 3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
 
