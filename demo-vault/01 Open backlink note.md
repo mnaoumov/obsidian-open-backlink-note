@@ -1,6 +1,6 @@
 # Open backlink note
 
-**Open backlink note** takes you from a file to the note that links to it. It is made for attachments: an image or a PDF usually has exactly one note that embeds it, and from the attachment you want to get back to that note. It works the same for any file, a note included.
+`Open backlink note` takes you from a file to the note that links to it. It is made for attachments: an image or a PDF usually has exactly one note that embeds it, and from the attachment you want to get back to that note. It works the same for any file, a note included.
 
 What happens depends on how many notes link to the file:
 
@@ -51,4 +51,4 @@ Manual equivalent: open `Unlinked target` and run the command. A notice says tha
 
 ## From a menu
 
-The same entry, **Open backlink note**, is in the file menu: right-click a file in the file explorer, or open the `...` menu of a tab. It is in the editor's right-click menu too. A menu shows it only for a file that some note links to, so it never offers a step that leads nowhere.
+The same entry, `Open backlink note`, is in the file menu: right-click a file in the file explorer, or open the `...` menu of a tab. It is in the editor's right-click menu too. A menu shows it only for a file that some note links to, so it never offers a step that leads nowhere.
