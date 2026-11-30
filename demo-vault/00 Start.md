@@ -15,7 +15,7 @@ caption: Open the backlink note of Single target
 await require('/demoSetup.ts').openBacklinkNoteOf(app, 'Single target');
 ```
 
-`Only linker` should now be open: it is the one note that links to `Single target`. That is the plugin's **Open backlink note** command, the same thing you get from **`Open Backlink Note`: Open backlink note** in the Command Palette (`Ctrl+P` / `Cmd+P`) while `Single target` is open.
+`Only linker` should now be open: it is the one note that links to `Single target`. That is the plugin's **Open backlink note** command, the same thing you get from `Open Backlink Note: Open backlink note` in the Command Palette (`Ctrl+P` / `Cmd+P`) while `Single target` is open.
 
 Every button in this vault also states its **manual equivalent**, so you learn the real steps rather than depending on the buttons.
 
