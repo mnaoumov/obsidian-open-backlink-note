@@ -4,7 +4,7 @@
 
 Opens the note that links to the current file, or lets you pick one when several do.
 
-An attachment usually belongs to one note: the note that embeds the image, the PDF or the recording. When you have the attachment open, run **`Open Backlink Note`: Open backlink note** and that note opens. When several notes link to the file, a picker lists them by path and the one you choose opens; when none does, a notice says so. The same entry is in the file menu (the file explorer and a tab's `...` menu) and in the editor menu, shown only for a file that some note links to. It works for any file, a note included, and counts a link wherever Obsidian resolves it: in the body, in an embed or in a property.
+An attachment usually belongs to one note: the note that embeds the image, the PDF or the recording. When you have the attachment open, run `Open Backlink Note: Open backlink note` and that note opens. When several notes link to the file, a picker lists them by path and the one you choose opens; when none does, a notice says so. The same entry is in the file menu (the file explorer and a tab's `...` menu) and in the editor menu, shown only for a file that some note links to. It works for any file, a note included, and counts a link wherever Obsidian resolves it: in the body, in an embed or in a property.
 
 ## Demo vault
 
@@ -14,7 +14,7 @@ An attachment usually belongs to one note: the note that embeds the image, the P
 
 A copy of the vault ships with every release. You can access it via any of the following:
 
-1. Running the **`Open Backlink Note`: Open demo vault** command, on desktop. The command is not available on mobile, so use the next option there.
+1. Running the `Open Backlink Note: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
 2. Downloading `open-backlink-note-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-open-backlink-note/releases). It unzips into a single `open-backlink-note-demo-vault-<version>` folder.
 3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
 
@@ -68,7 +68,7 @@ Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set u
 
 Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-open-backlink-note/issues/new/choose), not as blank issues.
 
-To report a bug from inside Obsidian, run the **`Open Backlink Note`: Report a bug** command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
+To report a bug from inside Obsidian, run the `Open Backlink Note: Report a bug` command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
 
 Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-open-backlink-note/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
 

@@ -21,7 +21,7 @@ caption: Open the backlink note of Single target
 await require('/demoSetup.ts').openBacklinkNoteOf(app, 'Single target');
 ```
 
-Manual equivalent: open `Single target`, then run **`Open Backlink Note`: Open backlink note** from the Command Palette (`Ctrl+P` / `Cmd+P`).
+Manual equivalent: open `Single target`, then run `Open Backlink Note: Open backlink note` from the Command Palette (`Ctrl+P` / `Cmd+P`).
 
 ## Several notes link here
 
