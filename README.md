@@ -6,6 +6,19 @@ Opens the note that links to the current file, or lets you pick one when several
 
 An attachment usually belongs to one note: the note that embeds the image, the PDF or the recording. When you have the attachment open, run `Open Backlink Note: Open backlink note` and that note opens. When several notes link to the file, a picker lists them by path and the one you choose opens; when none does, a notice says so. The same entry is in the file menu (the file explorer and a tab's `...` menu) and in the editor menu, shown only for a file that some note links to. It works for any file, a note included, and counts a link wherever Obsidian resolves it: in the body, in an embed or in a property.
 
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-open-backlink-note/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Several notes link to the file: pick the one to open" width="600"></a>
+
+<details>
+<summary>More screenshots</summary>
+
+<a href="https://github.com/mnaoumov/obsidian-open-backlink-note/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Open the linking note from the file menu" width="600"></a>
+
+</details>
+
+<!-- markdownlint-enable MD033 -->
+
 ## Demo vault
 
 **The documentation is a demo vault.** Every feature has a note that explains what it does and why you would want it, with a button you can press to watch it happen.
@@ -22,15 +35,11 @@ A copy of the vault ships with every release. You can access it via any of the f
 
 [My other Obsidian resources](https://mnaoumov.dev/obsidian/)
 
-<!-- Before publishing, search the community plugin directory (https://community.obsidian.md/plugins) and GitHub for similar plugins. Replace the null form below with a table when candidates exist. Sort rows alphabetically by plugin display name; link listed plugins to the store and unlisted ones to their repository. Add (my plugin) or (maintained by me) after the link where applicable. -->
-<!-- Use these columns: Plugin | Features | How `Open Backlink Note` differs. Keep cells short, with semicolon-separated fragments. Start each difference with the relationship to the other plugin, then what this one adds or omits. Use Supersedes for a retired or fully covered plugin, Extends for an active plugin it builds on, or a concrete relation such as Same goal as or Narrower than. -->
-<!-- Close a populated table with "Last searched for similar plugins on YYYY-MM-DD." When the search finds nothing, keep the sentence below and replace its date. The resources link stays first in either case. -->
-
 | Plugin | Features | How `Open Backlink Note` differs |
 | --- | --- | --- |
-| [Base Backlinks Viewer](https://community.obsidian.md/plugins/base-backlinks-viewer) | Right-click a link to open a temporary base of every file that links to it | Narrower than it; opens the linking note itself from the file, the command palette or the editor, with no base in between |
-| [Move to Linking File](https://community.obsidian.md/plugins/move-to-linking-file) | Moves the active or selected files to the folder of their backlinking file, when exactly one exists | Same starting point; navigates to the linking note instead of moving the file, and handles several backlinks with a picker |
-| [Previous River](https://community.obsidian.md/plugins/previous-river) | Moves between notes along a `previous` property and backlinks | Narrower than it; needs no property, and works for attachments as well as notes |
+| [`Base Backlinks Viewer`](https://community.obsidian.md/plugins/base-backlinks-viewer) | Right-click a link to open a temporary base of every file that links to it | Narrower than it; opens the linking note itself from the file, the command palette or the editor, with no base in between |
+| [`Move to Linking File`](https://community.obsidian.md/plugins/move-to-linking-file) | Moves the active or selected files to the folder of their backlinking file, when exactly one exists | Same starting point; navigates to the linking note instead of moving the file, and handles several backlinks with a picker |
+| [`Previous River`](https://community.obsidian.md/plugins/previous-river) | Moves between notes along a `previous` property and backlinks | Narrower than it; needs no property, and works for attachments as well as notes |
 
 Last searched for similar plugins on 2026-11-13.
 
