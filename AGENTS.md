@@ -10,4 +10,6 @@ Follow the shared Obsidian workspace conventions.
 
 ## Validation
 
-The standard gate and the no-app demo-vault coverage suite. The desktop integration suite and the demo-vault button suite need a real Obsidian; the demo-vault suite also needs `CodeScript Toolkit` in `demo-vault/.obsidian/plugins/`, which opening `demo-vault/` in Obsidian once installs.
+The standard gate and the no-app demo-vault coverage suite. The desktop integration suite and the demo-vault button suite drive a real Obsidian; the demo-vault suite also needs `CodeScript Toolkit` in `demo-vault/.obsidian/plugins/`, which opening `demo-vault/` in Obsidian once installs.
+
+A release runs the no-app and demo-vault suites but not `test:integration:desktop`, so run that by hand. `npm run capture:screenshots` rewrites `images/screenshots/`, which the README shows.
