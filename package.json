@@ -1,6 +1,6 @@
 {
   "name": "open-backlink-note",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Opens the note that links to the current file, or lets you pick one when several do.",
   "type": "module",
   "main": "main.js",
