@@ -51,4 +51,4 @@ Manual equivalent: open `Unlinked target` and run the command. A notice says tha
 
 ## From a menu
 
-The same entry, `Open backlink note`, is in the file menu: right-click a file in the file explorer, or open the `...` menu of a tab. It is in the editor's right-click menu too. A menu shows it only for a file that some note links to, so it never offers a step that leads nowhere.
+The same entry, `Open backlink note`, is in the file menu: right-click a file in the file explorer, or open the `...` menu of a tab. It is in the editor's right-click menu too. A menu shows it only for a file that some note links to, so it never offers a step that leads nowhere. To take the entry out of the menus, or to move it into a submenu, use **Commands and menus** in the [settings](<./02 Settings.md>).

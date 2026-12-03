@@ -134,20 +134,56 @@ describe('Open backlink note', () => {
   it('is not in the file menu of a file that no note links to', async () => {
     await openFileMenu('Unlinked target.md');
 
-    const titles = await evalInObsidian({
-      callback: async ({ lib: { pressKey, waitUntil } }) => {
-        const menuTitles = [...activeDocument.querySelectorAll(':scope .menu .menu-item')].map((element) => element.textContent);
-        await pressKey({ key: 'Escape' });
-        await waitUntil({ message: 'the file menu to close', predicate: () => activeDocument.querySelector('.menu') === null });
-        return menuTitles;
-      },
-      vaultPath: vaultPath()
-    });
+    const titles = await getMenuTitlesAndClose();
 
     expect(titles.length).toBeGreaterThan(0);
     expect(titles).not.toContain('Open backlink note');
   });
+
+  it('leaves the file menu when its switch in the settings tab is turned off', async () => {
+    const section = await evalInObsidian({
+      callback: async ({ app, lib: { clickElement, waitUntil } }) => {
+        function getSwitch(): HTMLElement | null {
+          const row = [...activeDocument.querySelectorAll<HTMLElement>(':scope .modal .setting-item')]
+            .find((element) => element.querySelector('.setting-item-name')?.textContent.endsWith('Open backlink note'));
+          return row?.querySelector<HTMLElement>('.checkbox-container') ?? null;
+        }
+        app.setting.open();
+        app.setting.openTabById('open-backlink-note');
+        await waitUntil({ message: 'the switch of the command', predicate: () => getSwitch() !== null });
+        const hasHeading = [...activeDocument.querySelectorAll(':scope .modal .setting-item-name')].some((element) => element.textContent === 'Commands and menus');
+        const toggle = getSwitch();
+        if (!toggle) {
+          throw new Error('No switch');
+        }
+        const wasOn = toggle.hasClass('is-enabled');
+        toggle.scrollIntoView();
+        await clickElement({ element: toggle });
+        await waitUntil({ message: 'the switch to turn off', predicate: () => getSwitch()?.hasClass('is-enabled') === false });
+        app.setting.close();
+        await waitUntil({ message: 'the settings to close', predicate: () => activeDocument.querySelector('.modal') === null });
+        return { hasHeading, wasOn };
+      },
+      vaultPath: vaultPath()
+    });
+    expect(section).toStrictEqual({ hasHeading: true, wasOn: true });
+
+    await openFileMenu('Single target.md');
+    expect(await getMenuTitlesAndClose()).not.toContain('Open backlink note');
+  });
 });
+
+async function getMenuTitlesAndClose(): Promise<string[]> {
+  return await evalInObsidian({
+    callback: async ({ lib: { pressKey, waitUntil } }) => {
+      const menuTitles = [...activeDocument.querySelectorAll(':scope .menu .menu-item')].map((element) => element.textContent);
+      await pressKey({ key: 'Escape' });
+      await waitUntil({ message: 'the file menu to close', predicate: () => activeDocument.querySelector('.menu') === null });
+      return menuTitles;
+    },
+    vaultPath: vaultPath()
+  });
+}
 
 async function openFileMenu(path: string): Promise<void> {
   await evalInObsidian({
