@@ -34,9 +34,9 @@ export async function openBacklinkNoteOf(app: App, noteName: string): Promise<vo
  * change applies live -- no window reload, and no writing `data.json` behind a running plugin's back, which
  * it would overwrite from memory as it unloads.
  *
- * Manual equivalent: flip **Open in a new tab** in **Settings -> Community plugins -> Open Backlink Note**.
+ * Manual equivalent: flip **Open in a new tab** in **Settings -> Community plugins** -> `Open Backlink Note`.
  */
-export async function setShouldOpenInNewTab(app: App, value: boolean): Promise<void> {
-  await configureCommunityPlugin({ app, pluginId: PLUGIN_ID, settings: { shouldOpenInNewTab: value } });
-  new Notice(`shouldOpenInNewTab is now ${String(value)}. It is live -- no reload needed.`);
+export async function setShouldOpenInNewTab(app: App, shouldOpenInNewTab: boolean): Promise<void> {
+  await configureCommunityPlugin({ app, pluginId: PLUGIN_ID, settings: { shouldOpenInNewTab } });
+  new Notice(`shouldOpenInNewTab is now ${String(shouldOpenInNewTab)}. It is live -- no reload needed.`);
 }
