@@ -6,7 +6,7 @@ Follow the shared Obsidian workspace conventions.
 
 - `src/backlink-notes.ts` is pure: `getBacklinkNotes` reads `metadataCache.resolvedLinks` and returns the notes that link to a file, once each, sorted by path. A self-link is not a backlink, and a source the vault no longer has is skipped.
 - `src/backlink-note-opener.ts` acts on that list: one note opens straight away, several go through `selectItem` from `obsidian-lib`, none shows a notice. The `shouldOpenInNewTab` setting picks `getLeaf('tab')` over `getLeaf(false)`.
-- `src/open-backlink-note-command-handler.ts` is a `FileCommandHandler`: the command palette acts on the active file, and the file menu comes from the base class. It adds the editor-menu entry itself in `onRegistered`. Both menus show the entry only for a file that some note links to.
+- `src/open-backlink-note-command-handler.ts` is a `FileCommandHandler`: the command palette acts on the active file, and the file menu comes from the base class. It adds the editor-menu entry itself in `onRegistered`, so it also applies the command switches itself (the base class does that for the file menu only). Both menus show the entry only for a file that some note links to.
 
 ## Validation
 

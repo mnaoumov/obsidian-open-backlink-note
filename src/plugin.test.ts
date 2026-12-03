@@ -5,6 +5,7 @@ import type {
   TFile,
   WorkspaceLeaf
 } from 'obsidian';
+import type { MockInstance } from 'vitest';
 
 import { noopAsync } from '@mnaoumov/typescript-lib/function';
 import { waitForAllAsyncOperations } from '@mnaoumov/typescript-test-toolkit/async-operation-tracking';
@@ -41,13 +42,18 @@ interface Fixture {
   readonly plugin: Plugin;
 }
 
-async function loadPlugin(): Promise<Fixture> {
+interface OpenedMenu {
+  readonly menu: Menu;
+  readonly setSectionSubmenuSpy: MockInstance<Menu['setSectionSubmenu']>;
+}
+
+async function loadPlugin(data?: unknown): Promise<Fixture> {
   const app = App.createConfigured__();
   const linked = app.vault.createSync__('linked.md', '# Linked').asOriginalType2__();
   const orphan = app.vault.createSync__('orphan.md', '# Orphan').asOriginalType2__();
   app.vault.createSync__('source.md', '[[linked]]');
   const plugin = new Plugin(app.asOriginalType__(), MANIFEST);
-  vi.spyOn(plugin, 'loadData').mockResolvedValue(undefined);
+  vi.spyOn(plugin, 'loadData').mockResolvedValue(data);
   await plugin.onload();
   return { linked, orphan, plugin };
 }
@@ -139,4 +145,48 @@ describe('OpenBacklinkNote', { timeout: 30_000 }, () => {
     expect(openSpy).toHaveBeenCalledWith(linked);
     plugin.unload();
   });
+
+  it('keeps the entry at the top level of both menus by default', async () => {
+    const { linked, plugin } = await loadPlugin();
+    for (const { menu, setSectionSubmenuSpy } of openMenus(plugin, linked)) {
+      expect(menuTitles(menu)).toContain('Open backlink note');
+      expect(setSectionSubmenuSpy).not.toHaveBeenCalled();
+    }
+    plugin.unload();
+  });
+
+  it('groups the entry under the plugin name in both menus when the submenu switch is on', async () => {
+    const { linked, plugin } = await loadPlugin({ __obsidianLib: { commandSwitches: { shouldAddCommandsToSubmenu: true } } });
+    for (const { setSectionSubmenuSpy } of openMenus(plugin, linked)) {
+      expect(setSectionSubmenuSpy).toHaveBeenCalledWith('Test Plugin', { icon: '', title: 'Test Plugin' });
+    }
+    plugin.unload();
+  });
+
+  it('keeps the command but drops the entry from both menus when its switch is off', async () => {
+    const { linked, plugin } = await loadPlugin({ __obsidianLib: { commandSwitches: { hiddenCommandIds: ['open-backlink-note'] } } });
+    for (const { menu } of openMenus(plugin, linked)) {
+      expect(menuTitles(menu)).not.toContain('Open backlink note');
+    }
+    expect(PluginHost.fromOriginalType2__(plugin).commands__.has('open-backlink-note')).toBe(true);
+    plugin.unload();
+  });
 });
+
+function openMenu(open: (menu: Menu) => void): OpenedMenu {
+  const menu = Menu.create2__();
+  const setSectionSubmenuSpy = vi.spyOn(menu, 'setSectionSubmenu');
+  open(menu);
+  return { menu, setSectionSubmenuSpy };
+}
+
+function openMenus(plugin: Plugin, file: TFile): OpenedMenu[] {
+  return [
+    openMenu((menu) => {
+      plugin.app.workspace.trigger('file-menu', menu.asOriginalType__(), file, 'file-explorer');
+    }),
+    openMenu((menu) => {
+      plugin.app.workspace.trigger('editor-menu', menu.asOriginalType__(), strictProxy<Editor>({}), strictProxy<MarkdownFileInfo>({ file }));
+    })
+  ];
+}

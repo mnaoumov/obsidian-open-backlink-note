@@ -9,6 +9,15 @@ Find them in Obsidian under **Settings → Community plugins → `Open Backlink 
 - `shouldOpenInNewTab`
   - on or off, shown in the settings tab as **Open in a new tab**. Off by default: the backlink note replaces the file in the current tab. On: it opens in a new tab, and the file stays open where it was.
 
+## Commands and menus
+
+The last section of the settings tab governs the `Open backlink note` entry of the file and editor menus. It is stored under `__obsidianLib.commandSwitches`:
+
+- `hiddenCommandIds`
+  - the commands taken out of the context menus. Empty by default. Turn the command's switch off, or click **Hide all**, to take the entry out; **Reset** brings it back. The command still runs from the Command Palette and its hotkeys.
+- `shouldAddCommandsToSubmenu`
+  - on or off. Off by default: the entry is in the menu itself. On: it is in a submenu named after the plugin.
+
 ## Try it
 
 Change the setting without leaving this note. The change applies live, with no reload.

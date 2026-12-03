@@ -22,16 +22,6 @@ export class Plugin extends PluginBase {
     );
     this.pluginSettingsComponent = pluginSettingsComponent;
 
-    this.addChild(
-      new PluginSettingsTabComponent({
-        plugin: this,
-        pluginSettingsTab: new PluginSettingsTab({
-          plugin: this,
-          pluginSettingsComponent
-        })
-      })
-    );
-
     const opener = new BacklinkNoteOpener({
       app: this.app,
       getSettings: (): PluginSettings => pluginSettingsComponent.settings,
@@ -57,5 +47,20 @@ export class Plugin extends PluginBase {
         pluginVersion: this.manifest.version
       })
     ]);
+
+    // Added after the commands are registered: Obsidian builds the rows as the tab is added, so a command registered
+    // later would get no row among the command switches.
+    this.addChild(
+      new PluginSettingsTabComponent({
+        commandHandlerComponent: this.commandHandlerComponent,
+        // The plugin adds one menu entry, so grouping it would only put it a level deeper.
+        defaultShouldAddCommandsToSubmenu: false,
+        plugin: this,
+        pluginSettingsTab: new PluginSettingsTab({
+          plugin: this,
+          pluginSettingsComponent
+        })
+      })
+    );
   }
 }

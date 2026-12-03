@@ -37,7 +37,8 @@ export class OpenBacklinkNoteCommandHandler extends FileCommandHandler {
   }
 
   /**
-   * Adds the editor-menu entry beside the file-menu one the base class registers.
+   * Adds the editor-menu entry beside the file-menu one the base class registers. The base class applies the user's
+   * command switches to the file menu only, so the editor-menu entry applies them itself.
    *
    * @param context - The registration context.
    */
@@ -61,8 +62,15 @@ export class OpenBacklinkNoteCommandHandler extends FileCommandHandler {
   }
 
   private addEditorMenuItem(menu: Menu, file: TFile): void {
-    if (!this.hasBacklinks(file)) {
+    if (!this.isShownInMenus() || !this.hasBacklinks(file)) {
       return;
+    }
+
+    if (this.shouldAddCommandToSubmenu()) {
+      menu.setSectionSubmenu(this.pluginName, {
+        icon: '',
+        title: this.pluginName
+      });
     }
 
     menu.addItem((item) => {
