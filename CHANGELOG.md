@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 1.1.0
+
+This release has 1 new feature and 5 documentation changes. 11 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** add the command switches for the context-menu commands
+
+### Documentation
+
+- **readme:** restore the CI badge
+- **readme:** move to the four-audience shape with the open-backlink-note film as hero
+- **readme:** record the open-backlink-note demo film
+- **readme:** link the plugin's community directory listing
+- **readme:** link the changelog
+
 ## 1.0.0
 
 This release has 1 new feature and 8 documentation changes. 1 maintenance commit (tests, build, CI, refactoring, dependencies) is not listed.
