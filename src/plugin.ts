@@ -55,6 +55,7 @@ export class Plugin extends PluginBase {
         commandHandlerComponent: this.commandHandlerComponent,
         // The plugin adds one menu entry, so grouping it would only put it a level deeper.
         defaultShouldAddCommandsToSubmenu: false,
+        gitHubRepo: 'mnaoumov/obsidian-open-backlink-note',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,
