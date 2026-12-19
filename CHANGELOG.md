@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 1.2.0
+
+This release has 1 new feature. 6 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** link the update notice straight to the repository changelog
+
 ## 1.1.0
 
 This release has 1 new feature and 5 documentation changes. 11 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
