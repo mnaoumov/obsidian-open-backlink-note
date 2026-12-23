@@ -51,13 +51,6 @@
       "section": "overrides",
       "why": "Clears minimatch GHSA-c859-jr93-m5j4 (and GHSA-g3hv-75wg-m249): @microsoft/eslint-plugin-sdl 1.1.0, its newest release, exact-pins eslint-plugin-n 17.10.3, which depends on minimatch 9, and minimatch has no 9.x fix. eslint-plugin-n 17.24.0 is the same major and depends on no minimatch at all."
     },
-    "@mnaoumov/obsidian-lib": {
-      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/obsidian-lib'])\"",
-      "expect": "^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0 || ^13.0.0",
-      "manualCheck": "Remove the override and this entry when obsidian-dev-toolkit peer-accepts ^14.0.0.",
-      "section": "overrides",
-      "why": "Points the peer @mnaoumov/obsidian-dev-toolkit declares at the root obsidian-lib 14. obsidian-dev-toolkit 16.2.0 peer-requires obsidian-lib up to ^13.0.0, so npm refuses the tree without it, and update-npm-deps.ps1 cannot float the rest of the tree at all. The only breaking change in 14.0.0 removes the broken-link-candidates and misplaced-attachment modules, which neither this plugin nor the toolkit uses (the toolkit bundles its own copy into the integration test plugin). The same override is in the fleet plugins that floated lib 14 before the toolkit admitted it."
-    },
     "sass-embedded": {
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/vite/package.json','utf8')).peerDependencies['sass-embedded'])\"",
       "expect": "^1.70.0",
