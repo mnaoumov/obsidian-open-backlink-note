@@ -78,6 +78,8 @@ describe('OpenBacklinkNote', { timeout: 30_000 }, () => {
     const { linked, plugin } = await loadPlugin();
     const commands = PluginHost.fromOriginalType2__(plugin).commands__;
     expect(commands.has('report-bug')).toBe(true);
+    expect(commands.has('request-feature')).toBe(true);
+    expect(commands.has('start-discussion')).toBe(true);
 
     const command = commands.get('open-backlink-note');
     vi.spyOn(plugin.app.workspace, 'getActiveFile').mockReturnValue(null);
