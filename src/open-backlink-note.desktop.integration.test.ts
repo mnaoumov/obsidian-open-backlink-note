@@ -157,7 +157,7 @@ describe('Open backlink note', () => {
           throw new Error('No switch');
         }
         const wasOn = toggle.hasClass('is-enabled');
-        toggle.scrollIntoView();
+        toggle.scrollIntoView({ block: 'center' });
         await clickElement({ element: toggle });
         await waitUntil({ message: 'the switch to turn off', predicate: () => getSwitch()?.hasClass('is-enabled') === false });
         app.setting.close();
