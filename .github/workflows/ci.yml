@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   ci:
-    # Installs the dependencies and runs `npm run gate`.
-    uses: mnaoumov/obsidian-dev-toolkit/.github/workflows/obsidian-plugin-ci.yml@19.3.0
+    # Installs the dependencies, runs `npm run gate` and builds the documentation site.
+    uses: mnaoumov/obsidian-dev-toolkit/.github/workflows/obsidian-plugin-ci.yml@19.6.1
     with:
       package-manager: npm
