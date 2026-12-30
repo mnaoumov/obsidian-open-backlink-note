@@ -198,12 +198,24 @@ async function openFileMenu(path: string): Promise<void> {
       function getRow(): HTMLElement | null {
         return activeDocument.querySelector<HTMLElement>(`:scope .nav-file-title[data-path="${CSS.escape(rowPath)}"]`);
       }
-      await waitUntil({ message: `the row of ${rowPath}`, predicate: () => getRow() !== null });
-      const row = getRow();
-      if (!row) {
-        throw new Error(`No row for ${rowPath}`);
+      // The explorer can render its rows again between the lookup and the click, so a row that left the document is looked up again.
+      async function rightClickRow(attemptsLeft: number): Promise<void> {
+        await waitUntil({ message: `the row of ${rowPath}`, predicate: () => getRow() !== null });
+        const row = getRow();
+        if (!row) {
+          throw new Error(`No row for ${rowPath}`);
+        }
+        try {
+          await clickElement({ button: 'right', element: row });
+        } catch (error) {
+          if (row.isConnected || attemptsLeft <= 1) {
+            throw error;
+          }
+          await rightClickRow(attemptsLeft - 1);
+        }
       }
-      await clickElement({ button: 'right', element: row });
+      const MAX_ATTEMPTS = 3;
+      await rightClickRow(MAX_ATTEMPTS);
       await waitUntil({ message: 'the file menu to open', predicate: () => activeDocument.querySelector(':scope .menu .menu-item') !== null });
     },
     input: { rowPath: path },
