@@ -14,7 +14,7 @@ A link counts wherever Obsidian resolves it: in the body, in an embed, or in a p
 
 [Single target](<./Materials/01 Open backlink note/Single target.md>) is linked from [Only linker](<./Materials/01 Open backlink note/Only linker.md>) alone.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the backlink note of Single target
 ---
@@ -27,7 +27,7 @@ Manual equivalent: open `Single target`, then run `Open Backlink Note: Open back
 
 [Shared target](<./Materials/01 Open backlink note/Shared target.md>) is linked from both [Linker A](<./Materials/01 Open backlink note/Linker A.md>) and [Linker B](<./Materials/01 Open backlink note/Linker B.md>), so the command asks which to open.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the backlink note of Shared target
 ---
@@ -40,7 +40,7 @@ Manual equivalent: open `Shared target`, run the command, and pick a note in the
 
 [Unlinked target](<./Materials/01 Open backlink note/Unlinked target.md>) has no backlinks.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the backlink note of Unlinked target
 ---

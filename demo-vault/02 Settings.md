@@ -22,7 +22,7 @@ The last section of the settings tab governs the `Open backlink note` entry of t
 
 Change the setting without leaving this note. The change applies live, with no reload.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open backlink notes in a new tab
 ---
@@ -33,7 +33,7 @@ Manual equivalent: turn on **Open in a new tab** in the settings tab.
 
 Run a button in [01 Open backlink note](<./01 Open backlink note.md>) now and the note opens in a new tab. When you are done, put the setting back:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open backlink notes in the current tab
 ---

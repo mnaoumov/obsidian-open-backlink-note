@@ -8,7 +8,7 @@ Opens the note that links to the current file, or lets you pick one when several
 
 Below this paragraph is a **code button** — a captioned rectangle. It is not a picture of a button: **clicking it runs the code**, and the result appears underneath it. The `</>` toggle beside the caption reveals the code it runs, so nothing here is a black box.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Open the backlink note of Single target
 ---
